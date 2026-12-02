@@ -1,0 +1,99 @@
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    11/24/26 13:42:10
+lab5.asm						     Page 1 - 1
+
+
+				.586
+				.model flat, stdcall
+				.stack 4096
+
+				ExitProcess PROTO, dwExitCode:DWORD
+
+ = 00000003			ROWS_COUNT EQU 3
+ = 00000004			COLS_COUNT EQU 4
+
+ 00000000			.data
+ 00000000 FFFFFFFD		matrix DD -3,  0,  7, -5
+	   00000000
+	   00000007
+	   FFFFFFFB
+ 00000010  00000002		       DD  2, -8,  1,  4
+	   FFFFFFF8
+	   00000001
+	   00000004
+ 00000020  FFFFFFFA		       DD -6,  9,  0, -2
+	   00000009
+	   00000000
+	   FFFFFFFE
+ 00000030 00000000		num    DD 0
+
+ 00000000			.code
+ 00000000			main:
+ 00000000  BB 00000000		  mov ebx, 0
+
+ 00000005			row_cycle:
+ 00000005  BE 00000000		  mov esi, 0
+
+ 0000000A			col_cycle:
+ 0000000A  8B 84 33		  mov eax, matrix[ebx][esi]
+	   00000000 R
+ 00000011  83 F8 00		  cmp eax, 0
+ 00000014  7D 06		  jge next_element
+ 00000016  FF 05 00000030 R	  inc num
+
+ 0000001C			next_element:
+ 0000001C  83 C6 04		  add esi, 4
+ 0000001F  83 FE 10		  cmp esi, COLS_COUNT*4
+ 00000022  7C E6		  jl col_cycle
+ 00000024  83 C3 10		  add ebx, COLS_COUNT*4
+ 00000027  83 FB 30		  cmp ebx, ROWS_COUNT*COLS_COUNT*4
+ 0000002A  7C D9		  jl row_cycle
+
+				  INVOKE ExitProcess, num
+				END main
+Microsoft (R) Macro Assembler Version 14.43.34808.0	    11/24/26 13:42:10
+lab5.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00001000 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 00000034 Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 00000037 Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+ExitProcess  . . . . . . . . . .	P Near	 00000000 FLAT	Length= 00000000 External STDCALL
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000003h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+COLS_COUNT . . . . . . . . . . .	Number	 00000004h   
+ROWS_COUNT . . . . . . . . . . .	Number	 00000003h   
+col_cycle  . . . . . . . . . . .	L Near	 0000000A _TEXT	
+main . . . . . . . . . . . . . .	L Near	 00000000 _TEXT	Public STDCALL
+matrix . . . . . . . . . . . . .	DWord	 00000000 _DATA	
+next_element . . . . . . . . . .	L Near	 0000001C _TEXT	
+num  . . . . . . . . . . . . . .	DWord	 00000030 _DATA	
+row_cycle  . . . . . . . . . . .	L Near	 00000005 _TEXT	
+
+	   0 Warnings
+	   0 Errors
